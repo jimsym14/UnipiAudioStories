@@ -123,7 +123,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_favorite"
-                    android:tint="@color/favorite_star"
+                    app:tint="@color/favorite_star"
                     android:contentDescription="@string/favorite_story" />
 
             </LinearLayout>
