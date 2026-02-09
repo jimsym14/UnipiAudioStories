@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Unipi Audio Stories</string>
+
+    <!-- Navigation -->
+    <string name="home">Inicio</string>
+    <string name="statistics">Estadísticas</string>
+    <string name="settings">Configuración</string>
+
+    <!-- Main Screen -->
+    <string name="no_stories">No hay historias disponibles</string>
+    <string name="loading">Cargando…</string>
+
+    <!-- Player Screen -->
+    <string name="play">Reproducir</string>
+    <string name="pause">Pausar</string>
+    <string name="stop">Detener</string>
+    <string name="story_image">Imagen de la historia</string>
+    <string name="tts_not_available">La conversión de texto a voz no está disponible</string>
+    <string name="tts_error">Ocurrió un error con la conversión de texto a voz</string>
+
+    <!-- TTS Controls -->
+    <string name="speed">Velocidad</string>
+    <string name="voice">Voz</string>
+    <string name="select_speed">Seleccionar Velocidad</string>
+    <string name="select_voice">Seleccionar Voz</string>
+    <string name="no_voices_available">No hay voces disponibles</string>
+    <string name="default_voice">Predeterminado</string>
+
+    <!-- Stats Screen -->
+    <string name="total_plays">Reproducciones totales</string>
+    <string name="favorite_story">Historia más reproducida</string>
+    <string name="all_stories">Todas las Historias</string>
+    <string name="no_stats">Aún no hay estadísticas. ¡Escucha algunas historias!</string>
+    <string name="played_times">Reproducida %d veces</string>
+
+    <!-- Settings Screen -->
+    <string name="language">Idioma</string>
+    <string name="language_hint">Cambiar idioma de la aplicación</string>
+    <string name="dark_mode">Modo Oscuro</string>
+    <string name="dark_mode_hint">Habilitar tema oscuro</string>
+
+    <!-- Languages -->
+    <string name="lang_english">English</string>
+    <string name="lang_greek">Ελληνικά</string>
+    <string name="lang_spanish">Español</string>
+    
+    <!-- Header Subtitles -->
+    <string name="discover_stories">Descubre historias increíbles</string>
+    <string name="your_statistics">Tu viaje de escucha</string>
+    <string name="customize_app">Personaliza tu experiencia</string>
+</resources>

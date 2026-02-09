@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">Unipi Audio Stories</string>
+
+    <!-- Navigation -->
+    <string name="home">Αρχική</string>
+    <string name="statistics">Στατιστικά</string>
+    <string name="settings">Ρυθμίσεις</string>
+
+    <!-- Main Screen -->
+    <string name="no_stories">Δεν υπάρχουν ιστορίες</string>
+    <string name="loading">Φόρτωση…</string>
+
+    <!-- Player Screen -->
+    <string name="play">Αναπαραγωγή</string>
+    <string name="pause">Παύση</string>
+    <string name="stop">Διακοπή</string>
+    <string name="story_image">Εικόνα ιστορίας</string>
+    <string name="tts_not_available">Η μετατροπή κειμένου σε ομιλία δεν είναι διαθέσιμη</string>
+    <string name="tts_error">Παρουσιάστηκε σφάλμα με τη μετατροπή κειμένου σε ομιλία</string>
+
+    <!-- TTS Controls -->
+    <string name="speed">Ταχύτητα</string>
+    <string name="voice">Φωνή</string>
+    <string name="select_speed">Επιλογή Ταχύτητας</string>
+    <string name="select_voice">Επιλογή Φωνής</string>
+    <string name="no_voices_available">Δεν υπάρχουν διαθέσιμες φωνές</string>
+    <string name="default_voice">Προεπιλογή</string>
+
+    <!-- Stats Screen -->
+    <string name="total_plays">Συνολικές αναπαραγωγές</string>
+    <string name="favorite_story">Πιο δημοφιλής ιστορία</string>
+    <string name="all_stories">Όλες οι Ιστορίες</string>
+    <string name="no_stats">Δεν υπάρχουν στατιστικά ακόμα. Ακούστε μερικές ιστορίες!</string>
+    <string name="played_times">Αναπαράχθηκε %d φορές</string>
+
+    <!-- Settings Screen -->
+    <string name="language">Γλώσσα</string>
+    <string name="language_hint">Αλλαγή γλώσσας εφαρμογής</string>
+    <string name="dark_mode">Σκούρο θέμα</string>
+    <string name="dark_mode_hint">Ενεργοποίηση σκούρου θέματος</string>
+
+    <!-- Languages -->
+    <string name="lang_english">English</string>
+    <string name="lang_greek">Ελληνικά</string>
+    <string name="lang_spanish">Español</string>
+    
+    <!-- Header Subtitles -->
+    <string name="discover_stories">Ανακαλύψτε υπέροχες ιστορίες</string>
+    <string name="your_statistics">Η πορεία ακρόασής σας</string>
+    <string name="customize_app">Προσαρμόστε την εμπειρία σας</string>
+</resources>

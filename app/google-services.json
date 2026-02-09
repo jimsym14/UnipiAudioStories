@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1053465507289",
+    "firebase_url": "https://unipiaudiostories-d192b-default-rtdb.firebaseio.com",
+    "project_id": "unipiaudiostories-d192b",
+    "storage_bucket": "unipiaudiostories-d192b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1053465507289:android:b26c62882e5d071dced5c8",
+        "android_client_info": {
+          "package_name": "com.example.unipiaudiostories"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmcLYr-ucKL7noJIdZ5OKrWNLlQnLCgTs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
