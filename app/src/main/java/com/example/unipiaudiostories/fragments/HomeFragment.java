@@ -12,7 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.unipiaudiostories.PlayerActivity;
@@ -62,7 +62,15 @@ public class HomeFragment extends Fragment implements StoryAdapter.OnStoryClickL
     private void setupRecyclerView() {
         storyList = new ArrayList<>();
         adapter = new StoryAdapter(storyList, this);
-        rvStories.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        // υπολογισμος στηλων αναλογα με το πλατος οθονης
+        int screenWidthDp = (int) (getResources().getDisplayMetrics().widthPixels /
+                getResources().getDisplayMetrics().density);
+        int columns = Math.max(1, screenWidthDp / 360);
+
+        rvStories.setLayoutManager(new GridLayoutManager(requireContext(), columns));
+        rvStories.setPadding(16, 0, 16, 0);
+        rvStories.setClipToPadding(false);
         rvStories.setAdapter(adapter);
     }
 
@@ -80,6 +88,7 @@ public class HomeFragment extends Fragment implements StoryAdapter.OnStoryClickL
                 for (DataSnapshot storySnapshot : snapshot.getChildren()) {
                     Story story = storySnapshot.getValue(Story.class);
                     if (story != null) {
+                        // το key του firebase γινεται id της ιστοριας
                         story.setId(storySnapshot.getKey());
                         storyList.add(story);
                     }

@@ -1,5 +1,6 @@
 package com.example.unipiaudiostories.models;
 
+// model για firebase - χρειαζεται κενο constructor
 public class Story {
 
     private String id;
@@ -20,7 +21,6 @@ public class Story {
         this.author = author;
         this.year = year;
     }
-
 
     public String getId() {
         return id;

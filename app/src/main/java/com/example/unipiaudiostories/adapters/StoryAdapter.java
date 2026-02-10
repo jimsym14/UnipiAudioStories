@@ -15,15 +15,11 @@ import com.example.unipiaudiostories.models.Story;
 
 import java.util.List;
 
-/**
- * Adapter για τη λίστα ιστοριών στο RecyclerView
- */
 public class StoryAdapter extends RecyclerView.Adapter<StoryAdapter.StoryViewHolder> {
 
     private List<Story> storyList;
     private OnStoryClickListener listener;
 
-    // Interface για το click event
     public interface OnStoryClickListener {
         void onStoryClick(Story story);
     }
@@ -36,7 +32,6 @@ public class StoryAdapter extends RecyclerView.Adapter<StoryAdapter.StoryViewHol
     @NonNull
     @Override
     public StoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Φουσκώνουμε το layout του κάθε item
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_story, parent, false);
         return new StoryViewHolder(view);
@@ -46,12 +41,10 @@ public class StoryAdapter extends RecyclerView.Adapter<StoryAdapter.StoryViewHol
     public void onBindViewHolder(@NonNull StoryViewHolder holder, int position) {
         Story story = storyList.get(position);
 
-        // Βάζουμε τα δεδομένα στα views
         holder.tvTitle.setText(story.getTitle());
         holder.tvAuthor.setText(story.getAuthor());
         holder.tvYear.setText(String.valueOf(story.getYear()));
 
-        // Φορτώνουμε την εικόνα με Glide
         if (story.getImageUrl() != null && !story.getImageUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(story.getImageUrl())
@@ -60,7 +53,6 @@ public class StoryAdapter extends RecyclerView.Adapter<StoryAdapter.StoryViewHol
                     .into(holder.ivThumbnail);
         }
 
-        // Όταν πατάει ο χρήστης, ενημερώνουμε τον listener
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onStoryClick(story);
@@ -73,13 +65,11 @@ public class StoryAdapter extends RecyclerView.Adapter<StoryAdapter.StoryViewHol
         return storyList != null ? storyList.size() : 0;
     }
 
-    // Μέθοδος για να ανανεώνουμε τη λίστα
     public void updateList(List<Story> newList) {
         this.storyList = newList;
         notifyDataSetChanged();
     }
 
-    // ViewHolder class
     static class StoryViewHolder extends RecyclerView.ViewHolder {
         ImageView ivThumbnail;
         TextView tvTitle;

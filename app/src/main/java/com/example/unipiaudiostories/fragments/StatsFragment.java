@@ -85,6 +85,7 @@ public class StatsFragment extends Fragment {
         }
     }
 
+    // χρειαζεται firebase για να παρει τιτλους/εικονες αντιστοιχα στα ids
     private void loadStoriesForStats() {
         DatabaseReference databaseRef = FirebaseDatabase.getInstance().getReference("stories");
 
@@ -148,6 +149,7 @@ public class StatsFragment extends Fragment {
             }
         }
 
+        // ταξινομηση φθινουσα βασει αναπαραγωγων
         statsList.sort((a, b) -> b.getPlayCount() - a.getPlayCount());
 
         rvStats.setLayoutManager(new LinearLayoutManager(requireContext()));

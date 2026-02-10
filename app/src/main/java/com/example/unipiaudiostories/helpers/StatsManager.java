@@ -27,7 +27,6 @@ public class StatsManager {
         return prefs.getInt(KEY_PLAY_COUNT_PREFIX + storyId, 0);
     }
 
-    // Επιστρέφει το ID της ιστορίας με τις περισσότερες αναπαραγωγές
     public String getMostPlayedStoryId() {
         Map<String, ?> allPrefs = prefs.getAll();
         String mostPlayedId = null;
@@ -47,7 +46,6 @@ public class StatsManager {
         return mostPlayedId;
     }
 
-    // Επιστρέφει όλα τα στατιστικά σε Map
     public Map<String, Integer> getAllStats() {
         Map<String, Integer> stats = new HashMap<>();
         Map<String, ?> allPrefs = prefs.getAll();
@@ -63,7 +61,6 @@ public class StatsManager {
         return stats;
     }
 
-    // Επιστρέφει το σύνολο των αναπαραγωγών
     public int getTotalPlays() {
         int total = 0;
         Map<String, ?> allPrefs = prefs.getAll();

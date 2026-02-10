@@ -9,7 +9,7 @@
 
     <View
         android:id="@+id/headerBackground"
-        android:layout_width="411dp"
+        android:layout_width="0dp"
         android:layout_height="95dp"
         android:background="@color/primary"
         app:layout_constraintEnd_toEndOf="parent"
@@ -20,63 +20,76 @@
         android:id="@+id/btnBack"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="32dp"
-        android:src="@drawable/ic_back"
+        android:layout_marginStart="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/home"
-        app:tint="@android:color/white"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:src="@drawable/ic_back"
+        app:layout_constraintBottom_toBottomOf="@id/headerBackground"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/headerBackground"
+        app:layout_constraintVertical_bias="0.765"
+        app:tint="@android:color/white" />
+
+    <ImageButton
+        android:id="@+id/btnMic"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/voice_command"
+        android:padding="8dp"
+        android:src="@drawable/ic_mic"
+        app:layout_constraintBottom_toBottomOf="@id/headerBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/headerBackground"
+        app:layout_constraintVertical_bias="0.765"
+        app:tint="@android:color/white" />
 
     <TextView
         android:id="@+id/tvTitle"
-        android:layout_width="333dp"
-        android:layout_height="27dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="32dp"
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="@android:color/white"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toEndOf="@+id/btnBack"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBottom_toBottomOf="@+id/headerBackground"
+        app:layout_constraintEnd_toEndOf="@+id/headerBackground"
+        app:layout_constraintStart_toStartOf="@+id/headerBackground"
+        app:layout_constraintTop_toTopOf="@+id/headerBackground" />
 
     <TextView
         android:id="@+id/tvInfo"
-        android:layout_width="332dp"
-        android:layout_height="24dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="4dp"
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="#B3FFFFFF"
         android:textSize="13sp"
+        app:layout_constraintBottom_toBottomOf="@+id/headerBackground"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toEndOf="@+id/btnBack"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+        app:layout_constraintStart_toStartOf="@+id/headerBackground"
+        app:layout_constraintTop_toTopOf="@+id/headerBackground"
+        app:layout_constraintVertical_bias="0.857" />
 
     <LinearLayout
         android:id="@+id/ttsControlsBar"
-        android:layout_width="411dp"
+        android:layout_width="0dp"
         android:layout_height="60dp"
         android:background="@color/secondary_bg"
-        android:gravity="center"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
+        android:weightSum="3"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerBackground">
 
-
         <LinearLayout
             android:id="@+id/btnVoice"
-            android:layout_width="153dp"
-            android:layout_height="39dp"
-            android:layout_marginEnd="10dp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="horizontal">
@@ -85,30 +98,30 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:contentDescription="@string/voice"
-                android:src="@drawable/ic_voice"
-                app:tint="@color/primary" />
+                android:src="@drawable/ic_speaker"
+                app:tint="@color/primary"
+                app:cardCornerRadius="16dp"/>
 
             <TextView
                 android:id="@+id/tvVoice"
-                android:layout_width="105dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:ellipsize="end"
-                android:maxWidth="120dp"
+                android:maxWidth="150dp"
                 android:maxLines="1"
                 android:text="@string/default_voice"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
-                android:textStyle="bold" />
-
+                android:textStyle="bold"/>
 
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btnSpeed"
-            android:layout_width="75dp"
-            android:layout_height="39dp"
-            android:layout_marginEnd="120dp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:gravity="center"
             android:orientation="horizontal">
@@ -132,14 +145,22 @@
 
         </LinearLayout>
 
-        <ImageButton
-            android:id="@+id/btnPlayPause"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/play_button"
-            android:contentDescription="@string/play"
-            android:padding="10dp"
-            android:src="@drawable/ic_play" />
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/play_button"
+                android:contentDescription="@string/play"
+                android:padding="10dp"
+                android:src="@drawable/ic_play" />
+
+        </FrameLayout>
 
     </LinearLayout>
 
@@ -153,16 +174,37 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ttsControlsBar">
 
-        <TextView
-            android:id="@+id/tvContent"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingMultiplier="1.5"
-            android:padding="20dp"
-            android:textColor="@color/text_primary"
-            android:textSize="17sp" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivStoryImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:adjustViewBounds="true"
+                android:maxWidth="400dp"
+                android:maxHeight="250dp"
+                android:contentDescription="@string/story_image"
+                android:scaleType="fitCenter"
+                app:shapeAppearanceOverlay="@style/RoundedImageStyle" />
+
+            <TextView
+                android:id="@+id/tvContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.5"
+                android:maxWidth="700dp"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="20dp"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp" />
+
+        </LinearLayout>
 
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

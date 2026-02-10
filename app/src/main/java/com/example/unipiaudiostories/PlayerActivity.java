@@ -1,40 +1,43 @@
 package com.example.unipiaudiostories;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
+import android.content.Intent;
 import android.os.Bundle;
+import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
-import android.view.View;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.bumptech.glide.Glide;
 
 import com.example.unipiaudiostories.helpers.LocaleHelper;
 import com.example.unipiaudiostories.helpers.StatsManager;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
 public class PlayerActivity extends AppCompatActivity implements TextToSpeech.OnInitListener {
 
-    private static final String PREFS_NAME = "tts_settings";
-    private static final String KEY_SPEED = "tts_speed";
-    private static final String KEY_VOICE = "tts_voice";
-
     private TextView tvTitle;
     private TextView tvContent;
     private TextView tvInfo;
     private TextView tvSpeed;
     private TextView tvVoice;
+    private ImageView ivStoryImage;
 
     private ImageButton btnPlayPause;
     private ImageButton btnBack;
@@ -48,21 +51,22 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
     private String storyId;
     private String storyTitle;
     private String storyContent;
+    private String storyImageUrl;
     private String storyAuthor;
     private int storyYear;
 
     private StatsManager statsManager;
-    private SharedPreferences prefs;
 
-    // Speed options
     private final float[] speedValues = {0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f};
     private final String[] speedLabels = {"0.5x", "0.75x", "1.0x", "1.25x", "1.5x", "2.0x"};
-    private int currentSpeedIndex = 2; // Default 1.0x
+    // προεπιλογη 1.0x
+    private int currentSpeedIndex = 2;
 
-    // Voice options
     private List<Voice> availableVoices = new ArrayList<>();
     private List<String> voiceNames = new ArrayList<>();
     private int currentVoiceIndex = -1;
+
+    private ActivityResultLauncher<Intent> speechLauncher;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -74,15 +78,13 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player);
 
-        prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-
         getIntentData();
         initViews();
         setupToolbar();
         displayStoryData();
-        loadSavedPreferences();
         initTextToSpeech();
         setupButtons();
+        setupVoiceCommand();
 
         statsManager = new StatsManager(this);
     }
@@ -91,6 +93,7 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         storyId = getIntent().getStringExtra("story_id");
         storyTitle = getIntent().getStringExtra("story_title");
         storyContent = getIntent().getStringExtra("story_content");
+        storyImageUrl = getIntent().getStringExtra("story_image");
         storyAuthor = getIntent().getStringExtra("story_author");
         storyYear = getIntent().getIntExtra("story_year", 0);
     }
@@ -105,6 +108,7 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         tvVoice = findViewById(R.id.tvVoice);
         btnSpeedLayout = findViewById(R.id.btnSpeed);
         btnVoiceLayout = findViewById(R.id.btnVoice);
+        ivStoryImage = findViewById(R.id.ivStoryImage);
     }
 
     private void setupToolbar() {
@@ -114,8 +118,8 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
     private void displayStoryData() {
         tvTitle.setText(storyTitle);
         tvContent.setText(storyContent);
-        
-        // Build info string with author and year
+
+        // συνδυασμος συγγραφεα και ετους στο info
         StringBuilder info = new StringBuilder();
         if (storyAuthor != null && !storyAuthor.isEmpty()) {
             info.append(storyAuthor);
@@ -129,18 +133,13 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         if (info.length() > 0) {
             tvInfo.setText(info.toString());
         }
-    }
 
-    private void loadSavedPreferences() {
-        // Load saved speed
-        float savedSpeed = prefs.getFloat(KEY_SPEED, 1.0f);
-        for (int i = 0; i < speedValues.length; i++) {
-            if (speedValues[i] == savedSpeed) {
-                currentSpeedIndex = i;
-                break;
-            }
+        if (storyImageUrl != null && !storyImageUrl.isEmpty()) {
+            Glide.with(this)
+                    .load(storyImageUrl)
+                    .placeholder(R.drawable.placeholder_story)
+                    .into(ivStoryImage);
         }
-        tvSpeed.setText(speedLabels[currentSpeedIndex]);
     }
 
     private void initTextToSpeech() {
@@ -157,13 +156,8 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
                 Toast.makeText(this, R.string.tts_not_available, Toast.LENGTH_SHORT).show();
             } else {
                 ttsReady = true;
-                
-                // Apply saved speed
                 tts.setSpeechRate(speedValues[currentSpeedIndex]);
-                
-                // Load available voices
                 loadAvailableVoices();
-                
                 setupUtteranceListener();
             }
         } else {
@@ -172,44 +166,47 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
     }
 
     private void loadAvailableVoices() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Set<Voice> voices = tts.getVoices();
-            if (voices != null) {
-                availableVoices.clear();
-                voiceNames.clear();
-                
-                // Add default option
-                voiceNames.add(getString(R.string.default_voice));
-                
-                for (Voice voice : voices) {
-                    // Filter for English voices (or current story language)
-                    if (voice.getLocale().getLanguage().equals("en") && 
-                        !voice.isNetworkConnectionRequired()) {
-                        availableVoices.add(voice);
-                        // Create a friendly name
-                        String name = voice.getName();
-                        if (name.contains("#")) {
-                            name = name.substring(name.lastIndexOf("#") + 1);
-                        }
-                        voiceNames.add(name);
-                    }
+        Set<Voice> voices = tts.getVoices();
+        if (voices != null) {
+            availableVoices.clear();
+            voiceNames.clear();
+
+            voiceNames.add(getString(R.string.default_voice));
+
+            // φιλτραρισμα μονο για αγγλικες φωνες χωρις internet
+            List<Voice> filtered = new ArrayList<>();
+            for (Voice voice : voices) {
+                if (voice.getLocale().getLanguage().equals("en") && !voice.isNetworkConnectionRequired()) {
+                    filtered.add(voice);
                 }
-                
-                // Restore saved voice
-                String savedVoice = prefs.getString(KEY_VOICE, null);
-                if (savedVoice != null) {
-                    for (int i = 0; i < availableVoices.size(); i++) {
-                        if (availableVoices.get(i).getName().equals(savedVoice)) {
-                            currentVoiceIndex = i + 1; // +1 because of "Default" option
-                            tts.setVoice(availableVoices.get(i));
-                            tvVoice.setText(voiceNames.get(currentVoiceIndex));
-                            break;
-                        }
-                    }
+            }
+
+            // ταξινομηση ανα χωρα
+            Collections.sort(filtered, (a, b) -> {
+                String ca = a.getLocale().getCountry(); 
+                String cb = b.getLocale().getCountry();
+                return ca.compareTo(cb);
+            });
+
+            availableVoices.addAll(filtered);
+
+            HashMap<String, Integer> countryCount = new HashMap<>();
+            for (Voice voice : filtered) {
+                String country = voice.getLocale().getCountry();
+                if (country.isEmpty()) country = "EN";
+
+                int count = countryCount.getOrDefault(country, 0) + 1;
+                countryCount.put(country, count);
+
+                if (count == 1) {
+                    voiceNames.add(country);
+                } else {
+                    voiceNames.add(country + " " + count);
                 }
             }
         }
     }
+
 
     private void setupUtteranceListener() {
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
@@ -249,20 +246,15 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
             }
 
             if (isPlaying) {
-                // Stop
                 tts.stop();
                 isPlaying = false;
             } else {
-                // Play
                 playStory();
             }
             updatePlayPauseButton();
         });
 
-        // Speed button
         btnSpeedLayout.setOnClickListener(v -> showSpeedDialog());
-
-        // Voice button
         btnVoiceLayout.setOnClickListener(v -> showVoiceDialog());
     }
 
@@ -271,21 +263,15 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         builder.setTitle(R.string.select_speed);
         builder.setSingleChoiceItems(speedLabels, currentSpeedIndex, (dialog, which) -> {
             currentSpeedIndex = which;
-            float speed = speedValues[which];
-            
-            // Apply speed
-            tts.setSpeechRate(speed);
+            tts.setSpeechRate(speedValues[which]);
             tvSpeed.setText(speedLabels[which]);
-            
-            // Save preference
-            prefs.edit().putFloat(KEY_SPEED, speed).apply();
-            
-            // If currently playing, restart to apply new speed immediately
+
+            // αν παιζει ηδη, επανεκκινηση για αμεση εφαρμογη ταχυτητας
             if (isPlaying) {
                 tts.stop();
                 playStory();
             }
-            
+
             dialog.dismiss();
         });
         builder.show();
@@ -300,35 +286,48 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
         String[] voiceArray = voiceNames.toArray(new String[0]);
         int selectedIndex = currentVoiceIndex >= 0 ? currentVoiceIndex : 0;
 
+        android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
+                this, android.R.layout.simple_list_item_single_choice, voiceArray) {
+            @Override
+            public android.view.View getView(int position, android.view.View convertView, android.view.ViewGroup parent) {
+                android.view.View view = super.getView(position, convertView, parent);
+                if (view instanceof android.widget.CheckedTextView) {
+                    ((android.widget.CheckedTextView) view).setTextSize(14);
+                    view.setPadding(48, 16, 48, 16);
+                }
+                return view;
+            }
+        };
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(R.string.select_voice);
-        builder.setSingleChoiceItems(voiceArray, selectedIndex, (dialog, which) -> {
+        builder.setSingleChoiceItems(adapter, selectedIndex, (dialog, which) -> {
             currentVoiceIndex = which;
-            
+
             if (which == 0) {
-                // Default voice
                 tts.setVoice(null);
                 tvVoice.setText(R.string.default_voice);
-                prefs.edit().remove(KEY_VOICE).apply();
             } else {
-                // Selected voice (index - 1 because of "Default" option)
                 Voice selectedVoice = availableVoices.get(which - 1);
                 tts.setVoice(selectedVoice);
                 tvVoice.setText(voiceNames.get(which));
-                prefs.edit().putString(KEY_VOICE, selectedVoice.getName()).apply();
             }
-            
+
             dialog.dismiss();
         });
-        builder.show();
+
+        AlertDialog dlg = builder.show();
+        if (dlg.getWindow() != null) {
+            int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.6);
+            int height = (int) (getResources().getDisplayMetrics().heightPixels * 0.6);
+            dlg.getWindow().setLayout(width, height);
+        }
     }
 
     private void playStory() {
         if (storyContent != null && !storyContent.isEmpty()) {
-            // Increment play count
             statsManager.incrementPlayCount(storyId);
 
-            // Play with TTS
             Bundle params = new Bundle();
             tts.speak(storyContent, TextToSpeech.QUEUE_FLUSH, params, "story_utterance");
         }
@@ -349,5 +348,57 @@ public class PlayerActivity extends AppCompatActivity implements TextToSpeech.On
             tts.shutdown();
         }
         super.onDestroy();
+    }
+
+    private void setupVoiceCommand() {
+        speechLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        java.util.ArrayList<String> results = result.getData()
+                                .getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                        if (results != null && !results.isEmpty()) {
+                            handleVoiceCommand(results.get(0).toLowerCase());
+                        }
+                    }
+                }
+        );
+
+        ImageButton btnMic = findViewById(R.id.btnMic);
+        btnMic.setOnClickListener(v -> {
+            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                    RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            String lang = LocaleHelper.getSavedLanguage(this);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+            intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.voice_prompt));
+            try {
+                speechLauncher.launch(intent);
+            } catch (Exception e) {
+                Toast.makeText(this, R.string.voice_not_supported, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void handleVoiceCommand(String command) {
+        String play = getString(R.string.play).toLowerCase();
+        String stop = getString(R.string.stop).toLowerCase();
+        String home = getString(R.string.home).toLowerCase();
+
+        if (command.contains(play)) {
+            if (!isPlaying) {
+                playStory();
+            }
+        } else if (command.contains(stop)) {
+            if (isPlaying) {
+                tts.stop();
+                isPlaying = false;
+                updatePlayPauseButton();
+            }
+        } else if (command.contains(home)) {
+            finish();
+        } else {
+            Toast.makeText(this, R.string.voice_unknown, Toast.LENGTH_SHORT).show();
+        }
     }
 }

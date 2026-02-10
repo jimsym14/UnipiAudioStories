@@ -1,30 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Primary Colors -->
     <color name="primary">#9575CD</color>
     <color name="primary_dark">#7E57C2</color>
     <color name="primary_light">#B39DDB</color>
     <color name="accent">#FF8A80</color>
 
-    <!-- Background Colors -->
     <color name="background">#121212</color>
     <color name="surface">#1E1E1E</color>
     <color name="card_background">#2D2D2D</color>
     <color name="secondary_bg">#1E1E1E</color>
     <color name="stats_card_background">#2D2D2D</color>
 
-    <!-- Text Colors -->
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#B0B0B0</color>
     <color name="text_hint">#757575</color>
 
-    <!-- Navigation Colors -->
     <color name="nav_background">#1E1E1E</color>
     <color name="nav_item_selected">#9575CD</color>
     <color name="nav_item_unselected">#757575</color>
     <color name="bottom_nav_background">#1E1E1E</color>
 
-    <!-- Other Colors -->
     <color name="divider">#3D3D3D</color>
     <color name="ripple">#1F9575CD</color>
     <color name="error">#CF6679</color>

@@ -1,16 +1,13 @@
 <resources>
     <string name="app_name">Unipi Audio Stories</string>
 
-    <!-- Navigation -->
     <string name="home">Home</string>
     <string name="statistics">Statistics</string>
     <string name="settings">Settings</string>
 
-    <!-- Main Screen -->
     <string name="no_stories">No stories available</string>
     <string name="loading">Loading…</string>
 
-    <!-- Player Screen -->
     <string name="play">Play</string>
     <string name="pause">Pause</string>
     <string name="stop">Stop</string>
@@ -18,7 +15,6 @@
     <string name="tts_not_available">Text-to-speech is not available</string>
     <string name="tts_error">An error occurred with text-to-speech</string>
 
-    <!-- TTS Controls -->
     <string name="speed">Speed</string>
     <string name="voice">Voice</string>
     <string name="select_speed">Select Speed</string>
@@ -27,25 +23,26 @@
     <string name="default_voice">Default</string>
     <string name="dark_mode_hint">Enable dark theme</string>
 
-    <!-- Stats Screen -->
     <string name="total_plays">Total plays</string>
     <string name="favorite_story">Most played story</string>
     <string name="all_stories">All Stories</string>
     <string name="no_stats">No statistics yet. Listen to some stories!</string>
     <string name="played_times">Played %d times</string>
 
-    <!-- Settings Screen -->
     <string name="language">Language</string>
     <string name="language_hint">Change app language</string>
     <string name="dark_mode">Dark Mode</string>
 
-    <!-- Languages -->
     <string name="lang_english">English</string>
     <string name="lang_greek">Ελληνικά</string>
     <string name="lang_spanish">Español</string>
-    
-    <!-- Header Subtitles -->
+
     <string name="discover_stories">Discover amazing stories</string>
     <string name="your_statistics">Your listening journey</string>
     <string name="customize_app">Customize your experience</string>
+
+    <string name="voice_command">Voice command</string>
+    <string name="voice_prompt">Say a command…</string>
+    <string name="voice_not_supported">Voice recognition is not supported</string>
+    <string name="voice_unknown">Command not recognized. Try: home, statistics, settings</string>
 </resources>

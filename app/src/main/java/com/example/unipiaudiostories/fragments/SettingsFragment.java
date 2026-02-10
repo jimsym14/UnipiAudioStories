@@ -78,6 +78,7 @@ public class SettingsFragment extends Fragment {
         }
 
         spinnerLanguage.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            // αγνοει το πρωτο trigger που γινεται αυτοματα απο το spinner
             private boolean firstSelection = true;
 
             @Override
@@ -103,23 +104,20 @@ public class SettingsFragment extends Fragment {
     }
 
     private void setupDarkModeSwitch() {
-        // Check if user has ever set a preference
         boolean userHasSetPreference = prefs.getBoolean(KEY_DARK_MODE_SET, false);
-        
+
         boolean isDarkMode;
         if (userHasSetPreference) {
-            // Use saved preference
             isDarkMode = prefs.getBoolean(KEY_DARK_MODE, false);
         } else {
-            // Follow system default
+            // αν δεν εχει επιλεξει ο χρηστης, ακολουθει το system
             int currentNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             isDarkMode = (currentNightMode == Configuration.UI_MODE_NIGHT_YES);
         }
-        
+
         switchDarkMode.setChecked(isDarkMode);
 
         switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // Mark that user has set a preference
             prefs.edit()
                 .putBoolean(KEY_DARK_MODE_SET, true)
                 .putBoolean(KEY_DARK_MODE, isChecked)
@@ -133,4 +131,3 @@ public class SettingsFragment extends Fragment {
         });
     }
 }
-

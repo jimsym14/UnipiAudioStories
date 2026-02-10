@@ -1,6 +1,7 @@
 package com.example.unipiaudiostories.models;
 
 public class StoryStats {
+
     private String title;
     private int playCount;
 

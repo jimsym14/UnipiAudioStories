@@ -11,7 +11,6 @@
         android:layout_height="wrap_content"
         android:paddingBottom="16dp">
 
-        <!-- Κάρτα με συνολικά στατιστικά -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardTotalStats"
             android:layout_width="0dp"
@@ -53,7 +52,6 @@
 
         </androidx.cardview.widget.CardView>
 
-        <!-- Τίτλος για την αγαπημένη ιστορία -->
         <TextView
             android:id="@+id/tvFavoriteLabel"
             android:layout_width="wrap_content"
@@ -66,7 +64,6 @@
             app:layout_constraintTop_toBottomOf="@id/cardTotalStats"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Κάρτα αγαπημένης ιστορίας -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardFavorite"
             android:layout_width="0dp"
@@ -130,7 +127,6 @@
 
         </androidx.cardview.widget.CardView>
 
-        <!-- Τίτλος για τη λίστα -->
         <TextView
             android:id="@+id/tvAllStoriesLabel"
             android:layout_width="wrap_content"
@@ -143,7 +139,6 @@
             app:layout_constraintTop_toBottomOf="@id/cardFavorite"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- Λίστα με όλες τις ιστορίες -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvStats"
             android:layout_width="0dp"
@@ -156,7 +151,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Μήνυμα αν δεν υπάρχουν στατιστικά -->
         <TextView
             android:id="@+id/tvNoStats"
             android:layout_width="wrap_content"
