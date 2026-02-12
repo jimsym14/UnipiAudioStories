@@ -1,6 +1,5 @@
 package com.example.unipiaudiostories.models;
 
-// model για firebase - χρειαζεται κενο constructor
 public class Story {
 
     private String id;

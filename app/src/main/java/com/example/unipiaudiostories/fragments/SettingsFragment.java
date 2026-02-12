@@ -78,7 +78,6 @@ public class SettingsFragment extends Fragment {
         }
 
         spinnerLanguage.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
-            // αγνοει το πρωτο trigger που γινεται αυτοματα απο το spinner
             private boolean firstSelection = true;
 
             @Override
