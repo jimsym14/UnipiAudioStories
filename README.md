@@ -4,12 +4,7 @@ An Android app that reads classic children's stories out loud.
 
 Built for a mobile development course at the University of Piraeus (2026).
 
-<p>
-  <img src="docs/images/home.png" width="200" alt="Story list">
-  <img src="docs/images/player.png" width="200" alt="Story player">
-  <img src="docs/images/stats.png" width="200" alt="Listening stats">
-  <img src="docs/images/dark-mode.png" width="200" alt="Dark mode">
-</p>
+![Story list, player, listening stats and dark mode](docs/images/screens.png)
 
 ## What it does
 
